@@ -1,0 +1,21 @@
+CC ?= gcc
+CFLAGS ?= -std=gnu11 -O2 -Wall -Wextra -Wpedantic
+all: server client
+server: src/server.c src/common.h src/upgrade.h src/commands.h
+	$(CC) $(CFLAGS) src/server.c -o $@ -pthread -lssl -lcrypto -lsqlite3
+client: src/client.c src/common.h src/commands.h
+	$(CC) $(CFLAGS) src/client.c -o $@ -lssl -lcrypto
+cert:
+	openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout key.pem -out cert.pem -subj '/CN=netcart.local' -addext 'subjectAltName=DNS:netcart.local'
+	chmod 600 key.pem
+clean:
+	rm -f server client
+.PHONY: all cert clean
+
+test: all
+	python3 tests/test_unified.py
+	python3 tests/test_v2.py
+	python3 tests/test_compat.py
+	python3 tests/test_concurrent_v2.py
+
+	python3 tests/test_menu.py
