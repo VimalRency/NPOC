@@ -1,0 +1,4 @@
+TCP TLS: 7443
+UDP discovery: 7444
+UDP multicast: 7445, 239.42.0.1
+Ports are compile-time constants in src/common.h.

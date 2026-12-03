@@ -1,0 +1,10 @@
+python3 tests/test_unified.py
+PASS: unified cart, multi-product payment, isolation, atomic rollback, remove and clear
+python3 tests/test_v2.py
+PASS: verified TLS, expiry discount, demo payment, duplicate rejection, failure release, company offer, recall, delivery transition
+python3 tests/test_compat.py
+PASS: existing timestamp schema, reservation timeout, stock restoration, COD
+python3 tests/test_concurrent_v2.py
+PASS: concurrent V2 stock contention, ownership, cancellation, audit timeline, risk report, restart persistence
+python3 tests/test_menu.py
+PASS: numbered menu, mixed-case commands and values, exact credentials, checkout, delivery and quit
